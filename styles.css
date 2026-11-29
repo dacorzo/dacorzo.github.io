@@ -205,31 +205,32 @@ body {
   justify-content: space-between;
 }
 
-/* Upper-Right Monumental Sky Headline */
+/* Upper-Right Monumental Sky Headline positioned inside the open sky pocket */
 .hero-sky-title {
   align-self: flex-end;
-  width: min(62vw, 900px);
+  width: min(64vw, 940px);
   text-align: right;
-  margin-top: 0.75rem;
+  margin-top: clamp(4.5rem, 11vh, 8.5rem);
+  margin-bottom: auto;
 }
 
-/* Monumental, high-contrast luminous poster typography */
+/* Monumental poster typography filling the right sky */
 h1 {
   font-family: 'BBH Bartle', sans-serif;
   font-weight: 400;
-  font-size: clamp(2.6rem, 4.7vw, 4.4rem);
-  line-height: 1.04;
-  letter-spacing: 0.02em;
+  font-size: clamp(3rem, 5.4vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: 0.015em;
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 1) 0%,
-    rgba(255, 255, 255, 0.92) 55%,
-    rgba(255, 255, 255, 0.72) 100%
+    rgba(255, 255, 255, 0.94) 55%,
+    rgba(255, 255, 255, 0.76) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 6px 28px rgba(10, 22, 46, 0.48));
+  filter: drop-shadow(0 8px 32px rgba(10, 22, 46, 0.52));
 }
 
 /* Grounded Lower Bar: Subtitle + CTAs */
@@ -244,13 +245,13 @@ h1 {
 }
 
 .subtitle {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.86rem;
+  font-family: 'Prosto One', sans-serif;
+  font-size: 0.96rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 58ch;
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 56ch;
   margin-bottom: 0;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
 }
 
 .cta-group {
