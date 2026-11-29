@@ -199,39 +199,37 @@ body {
   z-index: 3;
   width: 100%;
   min-height: 100vh;
-  padding: 5.5rem 2.5rem 2.25rem 2.5rem;
+  padding: 6.5rem 2.5rem 2.5rem 2.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-/* Centered vertically in the right sky pocket between the top pill and the horizon */
+/* Upper-Right Sky Anchor — scales proportionally with the font */
 .hero-sky-title {
   align-self: flex-end;
-  width: min(58vw, 860px);
+  width: min(74vw, 1080px);
   text-align: right;
-  margin-top: auto;
-  margin-bottom: auto;
-  padding-bottom: 4vh;
+  margin-top: 1.5rem;
 }
 
-/* Monumental poster typography with locked 4-line rhythm */
+/* Proportional scale-up (~18% larger than your screenshot) with locked line breaks */
 h1 {
   font-family: 'BBH Bartle', sans-serif;
   font-weight: 400;
-  font-size: clamp(2.35rem, 4.1vw, 3.85rem);
+  font-size: clamp(2.85rem, 5.2vw, 4.95rem);
   line-height: 1.04;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.02em;
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 1) 0%,
-    rgba(255, 255, 255, 0.94) 55%,
-    rgba(255, 255, 255, 0.76) 100%
+    rgba(255, 255, 255, 0.92) 55%,
+    rgba(255, 255, 255, 0.72) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 8px 32px rgba(10, 22, 46, 0.52));
+  filter: drop-shadow(0 6px 28px rgba(10, 22, 46, 0.48));
 }
 
 /* Grounded Lower Bar: Subtitle + CTAs */
