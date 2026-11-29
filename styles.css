@@ -605,9 +605,12 @@ h1 {
   .liquid-pill-cta {
     font-size: 0.8rem;
   }
-  .hero-grid {
-    grid-template-columns: 1fr;
-    padding-top: 14rem;
+.hero-stage {
+    padding: 6rem 1.25rem 2rem 1.25rem;
+  }
+  .hero-sky-title {
+    width: 100%;
+    text-align: left;
   }
   .bp-frame {
     padding: 2rem 1.5rem;
