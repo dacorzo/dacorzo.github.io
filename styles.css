@@ -5,7 +5,7 @@
   --sky-glass: rgba(255, 255, 255, 0.72);
   --sky-border: rgba(255, 255, 255, 0.9);
 
-  /* Blueprint Palette matched to pin-blueprint.jpg */
+  /* Blueprint Palette matched to pin-blueprint.png */
   --bp-blue-base: #1b4b82;
   --bp-blue-deep: #133863;
   --bp-cyan: #7dd3fc;
@@ -26,7 +26,7 @@ html {
 body {
   font-family: 'Prosto One', sans-serif;
   color: var(--ink-dark);
-  background-color: #f7f5f0;
+  background-color: #133863;
 }
 
 /* ================= FLOATING LIQUID GLASS PILLS ================= */
@@ -81,7 +81,6 @@ body {
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-/* Crisp optical rim sheen concentrated along the curved corners */
 .liquid-pill::before {
   content: "";
   position: absolute;
@@ -146,9 +145,9 @@ body {
 .liquid-pill-cta {
   padding: 0.72rem 1.45rem;
   font-family: 'Prosto One', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 0.84rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   color: var(--ink-dark);
   white-space: nowrap;
 }
@@ -158,15 +157,33 @@ body {
   z-index: 1;
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
 }
+
+/* ================= PORTAL TRANSITION TRACK ================= */
+.portal-transition-track {
+  position: relative;
+  height: 215vh;
+  width: 100%;
+}
+
+.portal-sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
 /* ================= HERO SECTION ================= */
 .hero {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  z-index: 1;
 }
 
 .hero-bg {
@@ -178,9 +195,10 @@ body {
   object-position: 20% center;
   z-index: 1;
   pointer-events: none;
+  will-change: transform, filter;
+  transform-origin: 28% 58%;
 }
 
-/* Subtle bottom gradient over the wheat field so lower caption & buttons read crisply */
 .hero-vignette {
   position: absolute;
   inset: 0;
@@ -189,7 +207,7 @@ body {
   background: linear-gradient(
     to bottom,
     rgba(10, 20, 38, 0.08) 0%,
-    rgba(10, 20, 38, 0.0) 55%,
+    rgba(10, 20, 38, 0) 55%,
     rgba(10, 18, 32, 0.68) 100%
   );
 }
@@ -203,9 +221,9 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  will-change: transform, opacity;
 }
 
-/* Upper-Right Sky Anchor — scales proportionally with the font */
 .hero-sky-title {
   align-self: flex-end;
   width: min(74vw, 1080px);
@@ -213,7 +231,6 @@ body {
   margin-top: 1.5rem;
 }
 
-/* Proportional scale-up (~18% larger than your screenshot) with locked line breaks */
 h1 {
   font-family: 'BBH Bartle', sans-serif;
   font-weight: 400;
@@ -232,7 +249,6 @@ h1 {
   filter: drop-shadow(0 6px 28px rgba(10, 22, 46, 0.48));
 }
 
-/* Grounded Lower Bar: Subtitle + CTAs */
 .hero-footer-bar {
   display: flex;
   align-items: flex-end;
@@ -298,11 +314,12 @@ h1 {
 .blueprint-section {
   --pin-size: clamp(620px, min(58vw, 98vh), 920px);
   --frame-offset-left: max(2rem, calc(50vw - 720px));
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   background-color: var(--bp-blue-base);
-  /* Dual-layer CAD blueprint grid */
   background-image:
     linear-gradient(to right, var(--bp-line-strong) 1px, transparent 1px),
     linear-gradient(to bottom, var(--bp-line-strong) 1px, transparent 1px),
@@ -310,11 +327,15 @@ h1 {
     linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px),
     radial-gradient(circle at 25% 50%, #245d9e 0%, var(--bp-blue-deep) 100%);
   background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px, 100% 100%;
+  border-top: 1.5px solid rgba(125, 211, 252, 0.75);
+  box-shadow: 0 -24px 60px rgba(8, 20, 42, 0.65);
   color: #ffffff;
   padding: 2rem;
   display: flex;
   align-items: center;
   overflow: hidden;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
 }
 
 .bp-frame {
@@ -329,7 +350,6 @@ h1 {
   align-items: center;
 }
 
-/* Corner registration crosshairs */
 .bp-crosshair {
   position: absolute;
   font-family: 'JetBrains Mono', monospace;
@@ -343,18 +363,16 @@ h1 {
 .bp-crosshair.bottom-left { bottom: -11px; left: -7px; }
 .bp-crosshair.bottom-right { bottom: -11px; right: -7px; }
 
-/* Pin protruding 4/5 (80%) into the viewport with 1/5 (20%) hidden on the left */
 .bp-pin-wrapper {
   position: absolute;
-  /* pin-blueprint.png has ~3.08% transparent left padding and ~93.9% circle diameter,
-     so 0.2186 * size off-screen hides exactly 1/5 of the circle on the left edge */
   left: calc(-0.2186 * var(--pin-size) - var(--frame-offset-left));
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) rotate(-18deg) scale(0.86);
   width: var(--pin-size);
   height: var(--pin-size);
   pointer-events: none;
   z-index: 1;
+  will-change: transform;
 }
 
 .bp-pin-img {
@@ -366,7 +384,6 @@ h1 {
   opacity: 0.92;
 }
 
-/* Main right-hand editorial content offset past the pin */
 .bp-container {
   position: relative;
   z-index: 2;
@@ -431,14 +448,14 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  font-size: 1.02rem;
+  font-size: 0.96rem;
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .manifesto-lead,
 .manifesto-closing {
-  font-weight: 500;
+  font-weight: 400;
   color: #ffffff;
 }
 
@@ -496,12 +513,11 @@ h1 {
 }
 
 .protocol-item p {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.88);
 }
 
-/* Bottom-right CAD Specification Block */
 .bp-spec-stamp {
   align-self: flex-end;
   border: 1.5px solid rgba(255, 255, 255, 0.7);
@@ -579,12 +595,31 @@ h1 {
   .liquid-pill-cta {
     font-size: 0.8rem;
   }
-.hero-stage {
+  .portal-transition-track {
+    height: auto;
+  }
+  .portal-sticky-viewport {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    height: auto;
+  }
+  .hero-stage {
     padding: 6rem 1.25rem 2rem 1.25rem;
   }
   .hero-sky-title {
     width: 100%;
     text-align: left;
+  }
+  .blueprint-section {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    transform: none !important;
   }
   .bp-frame {
     padding: 2rem 1.5rem;
