@@ -205,57 +205,31 @@ body {
   justify-content: space-between;
 }
 
-/* Upper-Right Monumental Sky Headline (Zero box, luminous translucent white) */
+/* Upper-Right Monumental Sky Headline */
 .hero-sky-title {
   align-self: flex-end;
-  width: min(56vw, 760px);
+  width: min(62vw, 900px);
   text-align: right;
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
 }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(15, 23, 42, 0.28);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: 0.38rem 0.85rem;
-  border-radius: 999px;
-  margin-bottom: 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-}
-
-.pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--pin-gold);
-  box-shadow: 0 0 8px var(--pin-gold);
-}
-
-/* Luminous poster typography embedded into the sky like the 404 reference */
+/* Monumental, high-contrast luminous poster typography */
 h1 {
   font-family: 'BBH Bartle', sans-serif;
   font-weight: 400;
-  font-size: clamp(2.1rem, 3.85vw, 3.6rem);
-  line-height: 1.06;
+  font-size: clamp(2.6rem, 4.7vw, 4.4rem);
+  line-height: 1.04;
   letter-spacing: 0.02em;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(255, 255, 255, 0.72) 65%,
-    rgba(255, 255, 255, 0.38) 100%
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.92) 55%,
+    rgba(255, 255, 255, 0.72) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 24px rgba(12, 26, 52, 0.28));
+  filter: drop-shadow(0 6px 28px rgba(10, 22, 46, 0.48));
 }
 
 /* Grounded Lower Bar: Subtitle + CTAs */
