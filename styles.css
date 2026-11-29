@@ -199,27 +199,28 @@ body {
   z-index: 3;
   width: 100%;
   min-height: 100vh;
-  padding: 6.5rem 2.5rem 2.5rem 2.5rem;
+  padding: 5.5rem 2.5rem 2.25rem 2.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-/* Upper-Right Monumental Sky Headline positioned inside the open sky pocket */
+/* Centered vertically in the right sky pocket between the top pill and the horizon */
 .hero-sky-title {
   align-self: flex-end;
-  width: min(64vw, 940px);
+  width: min(58vw, 860px);
   text-align: right;
-  margin-top: clamp(4.5rem, 11vh, 8.5rem);
+  margin-top: auto;
   margin-bottom: auto;
+  padding-bottom: 4vh;
 }
 
-/* Monumental poster typography filling the right sky */
+/* Monumental poster typography with locked 4-line rhythm */
 h1 {
   font-family: 'BBH Bartle', sans-serif;
   font-weight: 400;
-  font-size: clamp(3rem, 5.4vw, 5.2rem);
-  line-height: 1.02;
+  font-size: clamp(2.35rem, 4.1vw, 3.85rem);
+  line-height: 1.04;
   letter-spacing: 0.015em;
   background: linear-gradient(
     180deg,
