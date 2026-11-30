@@ -194,7 +194,7 @@
     })();
   </script>
 
-  <!-- Scroll-Linked Portal Controller (Hero -> Blueprint) -->
+<!-- Scroll-Linked Portal Controller (Hero -> Blueprint) -->
   <script>
     (() => {
       const track = document.getElementById('portal-track');
@@ -210,20 +210,7 @@
       const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
       function updatePortalTransition() {
-        if (window.innerWidth <= 900) {
-          blueprint.style.transform = '';
-          if (heroBg) {
-            heroBg.style.transform = '';
-            heroBg.style.filter = '';
-          }
-          if (heroStage) {
-            heroStage.style.opacity = '';
-            heroStage.style.transform = '';
-          }
-          if (pinWrapper) pinWrapper.style.transform = '';
-          return;
-        }
-
+        const isMobile = window.innerWidth <= 900;
         const rect = track.getBoundingClientRect();
         const scrollable = track.offsetHeight - window.innerHeight;
         if (scrollable <= 0) return;
@@ -249,16 +236,21 @@
         const translateY = (1 - eased) * 100;
         blueprint.style.transform = `translate3d(0, ${translateY.toFixed(2)}%, 0)`;
 
-        // 3. Giant T-Pin rotates and snaps into its drafting jig (-18deg -> 0deg)
+        // 3. Giant T-Pin rotates and snaps into alignment
         if (pinWrapper) {
-          const pinRotate = (1 - eased) * -18;
-          const pinScale = 0.86 + eased * 0.14;
-          pinWrapper.style.transform = `translateY(-50%) rotate(${pinRotate.toFixed(2)}deg) scale(${pinScale.toFixed(4)})`;
+          if (isMobile) {
+            const mobileRotate = (1 - eased) * -24;
+            const mobileScale = 0.84 + eased * 0.16;
+            pinWrapper.style.transform = `rotate(${mobileRotate.toFixed(2)}deg) scale(${mobileScale.toFixed(4)})`;
+          } else {
+            const pinRotate = (1 - eased) * -18;
+            const pinScale = 0.86 + eased * 0.14;
+            pinWrapper.style.transform = `translateY(-50%) rotate(${pinRotate.toFixed(2)}deg) scale(${pinScale.toFixed(4)})`;
+          }
         }
       }
 
       function scrollToBlueprint(e) {
-        if (window.innerWidth <= 900) return;
         e.preventDefault();
         const targetY = track.offsetTop + (track.offsetHeight - window.innerHeight);
         window.scrollTo({ top: targetY, behavior: 'smooth' });
