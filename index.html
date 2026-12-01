@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=JetBrains+Mono:wght@400;500;700&family=Prosto+One&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
 </head>
 <body>
 <!-- SVG Displacement Filter for Liquid Glass Edge Refraction -->
@@ -165,67 +165,53 @@
     </div>
   </div>
 
-  <!-- SECTION 03: PROJECTS & VENTURES (SPLIT-SCREEN SCROLLYTELLING) -->
+ <!-- SECTION 03: PROJECTS & VENTURES (SPLIT-SCREEN SCROLLYTELLING) -->
       <section id="projects" class="projects-showcase-section">
         <div class="projects-frame">
-          <!-- Corner Registration Crosshairs -->
-          <span class="bp-crosshair top-left" aria-hidden="true">+</span>
-          <span class="bp-crosshair top-right" aria-hidden="true">+</span>
-          <span class="bp-crosshair bottom-left" aria-hidden="true">+</span>
-          <span class="bp-crosshair bottom-right" aria-hidden="true">+</span>
-
           <!-- Section Header + Quick-Jump Chapter Bar -->
           <div class="projects-header-bar">
             <div>
               <h2 class="projects-main-title">PROJECTS &amp;<br>VENTURES</h2>
-              <p class="projects-main-kicker">SELECTED SYSTEMS // SCROLL TO EXPLORE BY DOMAIN</p>
             </div>
 
             <nav class="chapter-jump-nav" aria-label="Project domains">
-              <a href="#domain-climate" class="chapter-pill is-active" data-target="climate">01 / CLIMATE</a>
-              <a href="#domain-finance" class="chapter-pill" data-target="finance">02 / FINANCE</a>
-              <a href="#domain-ventures" class="chapter-pill" data-target="ventures">03 / VENTURES</a>
+              <a href="#domain-climate" class="chapter-pill is-active" data-target="climate">CLIMATE</a>
+              <a href="#domain-finance" class="chapter-pill" data-target="finance">FINANCE</a>
+              <a href="#domain-ventures" class="chapter-pill" data-target="ventures">VENTURES</a>
             </nav>
           </div>
 
-          <!-- SPLIT LAYOUT: LEFT SCROLL CHAPTERS / RIGHT STICKY 1:1 SQUARE BREAKOUT -->
+          <!-- SPLIT LAYOUT: LEFT SCROLL CHAPTERS / RIGHT STICKY CENTERED BREAKOUT -->
           <div class="scrolly-split">
             <!-- LEFT COLUMN: SCROLLABLE DOMAIN CHAPTERS -->
             <div class="chapters-column">
 
-              <!-- 01 / CLIMATE -->
-              <div class="category-chapter is-active" id="domain-climate" data-chapter="climate" data-label="FIG 01 // CLIMATE TECH &amp; REGENERATIVE SYSTEMS">
-                <!-- Mobile Rectangular Breakout Image -->
+              <!-- CLIMATE -->
+              <div class="category-chapter is-active" id="domain-climate" data-chapter="climate">
                 <div class="mobile-breakout-rect">
-                  <div class="rect-cad-backdrop"></div>
                   <img src="./assets/cat-climate-rect.png" alt="Retro-futuristic wind turbines rising above green hills" />
                 </div>
 
                 <div class="chapter-header">
-                  <span class="chapter-index">DOMAIN 01 // 03</span>
+                  <span class="chapter-pill-tag">01 / CLIMATE</span>
                   <h3 class="chapter-title">CLIMATE</h3>
-                  <p class="chapter-summary">
-                    Mapping capital gaps in regenerative agriculture, structuring early-stage climate accelerators, and building biological carbon-capture prototypes.
-                  </p>
                 </div>
 
                 <div class="chapter-projects">
-                  <article class="project-card">
-                    <div class="card-top">
-                      <span class="card-id">CLM-01 // CAPITAL MAPPING</span>
-                      <span class="card-status">PUBLISHED</span>
+                  <article class="project-card card-surface-cream">
+                    <div>
+                      <div class="card-top">
+                        <span class="card-pill">CAPITAL INDEX</span>
+                        <span class="card-status">PUBLISHED</span>
+                      </div>
+                      <h4 class="card-title">REGENERATIVE AGTECH</h4>
+                      <p class="card-desc">
+                        Dashboard and report mapping 68 North American regenerative agriculture startups and 250+ investors to spot funding gaps.
+                      </p>
                     </div>
-                    <h4 class="card-title">REGENERATIVE AGTECH CAPITAL INDEX</h4>
-                    <p class="card-desc">
-                      Interactive intelligence dashboard and analytical report auditing 68 North American regenerative agriculture startups and 250+ institutional &amp; angel investors.
-                    </p>
-                    <ul class="card-metrics">
-                      <li>Mapped regional funding disparities and syndicate activity across North America.</li>
-                      <li>Informed the thesis for an early-stage climate tech accelerator targeting underfunded sectors.</li>
-                    </ul>
                     <div class="card-footer">
                       <div class="stack-tags">
-                        <span class="stack-tag">TABLEAU PUBLIC</span>
+                        <span class="stack-tag">TABLEAU</span>
                         <span class="stack-tag">PYTHON</span>
                         <span class="stack-tag">PANDAS</span>
                       </div>
@@ -233,24 +219,21 @@
                     </div>
                   </article>
 
-                  <article class="project-card">
-                    <div class="card-top">
-                      <span class="card-id">CLM-02 // BIOTECH &amp; CARBON</span>
-                      <span class="card-status">FOUNDED</span>
+                  <article class="project-card card-surface-gold">
+                    <div>
+                      <div class="card-top">
+                        <span class="card-pill">CARBON &amp; BIOTECH</span>
+                        <span class="card-status">FOUNDED</span>
+                      </div>
+                      <h4 class="card-title">MICROALGAE SEQUESTRATION</h4>
+                      <p class="card-desc">
+                        Early-stage climate venture using microalgae photobioreactors for transport emissions offset, paired with a climate tech conference.
+                      </p>
                     </div>
-                    <h4 class="card-title">MICROALGAE CARBON SEQUESTRATION</h4>
-                    <p class="card-desc">
-                      Founded a climate startup utilizing biological microalgae photobioreactors to capture transportation emissions, alongside organizing a regional climate tech conference.
-                    </p>
-                    <ul class="card-metrics">
-                      <li>Prototyped biological carbon-capture units and transportation offset models.</li>
-                      <li>Convened founders, researchers, and climate investors at a dedicated conference.</li>
-                    </ul>
                     <div class="card-footer">
                       <div class="stack-tags">
-                        <span class="stack-tag">CARBON MARKETS</span>
+                        <span class="stack-tag">CARBON</span>
                         <span class="stack-tag">BIOTECH</span>
-                        <span class="stack-tag">CLIMATE TECH</span>
                       </div>
                       <a href="./dossier.html" class="card-cta">DOSSIER ↗</a>
                     </div>
@@ -258,63 +241,53 @@
                 </div>
               </div>
 
-              <!-- 02 / FINANCE -->
-              <div class="category-chapter" id="domain-finance" data-chapter="finance" data-label="FIG 02 // QUANTITATIVE FINANCE &amp; MARKET INTELLIGENCE">
-                <!-- Mobile Rectangular Breakout Image -->
+              <!-- FINANCE -->
+              <div class="category-chapter" id="domain-finance" data-chapter="finance">
                 <div class="mobile-breakout-rect">
-                  <div class="rect-cad-backdrop"></div>
                   <img src="./assets/cat-finance-rect.png" alt="Retro-futuristic financial observatory and orbital rings" />
                 </div>
 
                 <div class="chapter-header">
-                  <span class="chapter-index">DOMAIN 02 // 03</span>
+                  <span class="chapter-pill-tag">02 / FINANCE</span>
                   <h3 class="chapter-title">FINANCE</h3>
-                  <p class="chapter-summary">
-                    Quantitative modeling, venture capital deal analysis, automated market-intelligence pipelines, and national economics Olympiad operations.
-                  </p>
                 </div>
 
                 <div class="chapter-projects">
-                  <article class="project-card">
-                    <div class="card-top">
-                      <span class="card-id">FIN-01 // MARKET SURVEILLANCE</span>
-                      <span class="card-status">DEPLOYED</span>
+                  <article class="project-card card-surface-cream">
+                    <div>
+                      <div class="card-top">
+                        <span class="card-pill">MARKET INTELLIGENCE</span>
+                        <span class="card-status">DEPLOYED</span>
+                      </div>
+                      <h4 class="card-title">VC &amp; DEAL TRACKER</h4>
+                      <p class="card-desc">
+                        Automated RSS-to-spreadsheet intelligence pipeline tracking funding rounds and sector shifts alongside quantitative VC deal work.
+                      </p>
                     </div>
-                    <h4 class="card-title">AUTOMATED VC &amp; COMPETITIVE INTELLIGENCE</h4>
-                    <p class="card-desc">
-                      Automated market-tracking pipeline ingesting real-time RSS intelligence feeds into structured spreadsheets to monitor funding rounds, startups, and sector shifts.
-                    </p>
-                    <ul class="card-metrics">
-                      <li>Built scheduled Google Apps Script ingestion and deduplication workflows.</li>
-                      <li>Combined with VC junior analyst experience evaluating early-stage unit economics.</li>
-                    </ul>
                     <div class="card-footer">
                       <div class="stack-tags">
                         <span class="stack-tag">PYTHON</span>
-                        <span class="stack-tag">SCIPY / NUMPY</span>
+                        <span class="stack-tag">NUMPY</span>
                         <span class="stack-tag">APPS SCRIPT</span>
                       </div>
                       <a href="https://github.com/dacorzo" target="_blank" rel="noopener" class="card-cta">GITHUB ↗</a>
                     </div>
                   </article>
 
-                  <article class="project-card">
-                    <div class="card-top">
-                      <span class="card-id">FIN-02 // NATIONAL OLYMPIAD</span>
-                      <span class="card-status">OPERATIONS</span>
+                  <article class="project-card card-surface-navy">
+                    <div>
+                      <div class="card-top">
+                        <span class="card-pill">OLYMPIAD OPS</span>
+                        <span class="card-status">ACTIVE</span>
+                      </div>
+                      <h4 class="card-title">OMEF NATIONAL LOGISTICS</h4>
+                      <p class="card-desc">
+                        Applicant workflows, student communications, and exam-day coordination for the Olimpiada Mexicana de Economía y Finanzas.
+                      </p>
                     </div>
-                    <h4 class="card-title">OLIMPIADA MEXICANA DE ECONOMÍA Y FINANZAS</h4>
-                    <p class="card-desc">
-                      Coordinated applicant pipelines, participant communications, and on-site national exam logistics for hundreds of students across Mexico.
-                    </p>
-                    <ul class="card-metrics">
-                      <li>Managed end-to-end applicant tracking and exam-day execution for OMEF 2026.</li>
-                      <li>Bridged academic rigor in economics and finance with scalable student outreach.</li>
-                    </ul>
                     <div class="card-footer">
                       <div class="stack-tags">
                         <span class="stack-tag">ECONOMICS</span>
-                        <span class="stack-tag">OPERATIONS</span>
                         <span class="stack-tag">ITAM</span>
                       </div>
                       <a href="./dossier.html" class="card-cta">DOSSIER ↗</a>
@@ -323,59 +296,49 @@
                 </div>
               </div>
 
-              <!-- 03 / VENTURES -->
-              <div class="category-chapter" id="domain-ventures" data-chapter="ventures" data-label="FIG 03 // ZERO-TO-ONE VENTURES &amp; PRODUCT BUILDS">
-                <!-- Mobile Rectangular Breakout Image -->
+              <!-- VENTURES -->
+              <div class="category-chapter" id="domain-ventures" data-chapter="ventures">
                 <div class="mobile-breakout-rect">
-                  <div class="rect-cad-backdrop"></div>
                   <img src="./assets/cat-ventures-rect.png" alt="Retro-futuristic transit, logistics, and builder console" />
                 </div>
 
                 <div class="chapter-header">
-                  <span class="chapter-index">DOMAIN 03 // 03</span>
+                  <span class="chapter-pill-tag">03 / VENTURES</span>
                   <h3 class="chapter-title">VENTURES</h3>
-                  <p class="chapter-summary">
-                    Zero-to-one consumer businesses, recruitment platforms, and embedded AI hardware prototypes built and shipped from scratch.
-                  </p>
                 </div>
 
                 <div class="chapter-projects">
-                  <article class="project-card">
-                    <div class="card-top">
-                      <span class="card-id">VNT-01 // LIVE VENTURE</span>
-                      <span class="card-status">OPERATING</span>
+                  <article class="project-card card-surface-gold">
+                    <div>
+                      <div class="card-top">
+                        <span class="card-pill">MEAL LOGISTICS</span>
+                        <span class="card-status">LIVE</span>
+                      </div>
+                      <h4 class="card-title">LA FONDITA</h4>
+                      <p class="card-desc">
+                        Prepared meal subscription and delivery venture in Mexico City serving university students and office workers.
+                      </p>
                     </div>
-                    <h4 class="card-title">LA FONDITA MEAL-PREP LOGISTICS</h4>
-                    <p class="card-desc">
-                      Prepared meal subscription and campus delivery venture serving university students and office workers in Mexico City—built from zero to live recurring cohorts.
-                    </p>
-                    <ul class="card-metrics">
-                      <li>Engineered subscription checkout flows, unit economics, packaging, and delivery routes.</li>
-                      <li>Launched live customer deliveries in September 2026.</li>
-                    </ul>
                     <div class="card-footer">
                       <div class="stack-tags">
-                        <span class="stack-tag">E-COMMERCE</span>
-                        <span class="stack-tag">UNIT ECONOMICS</span>
-                        <span class="stack-tag">LOGISTICS</span>
+                        <span class="stack-tag">COMMERCE</span>
+                        <span class="stack-tag">OPS</span>
                       </div>
                       <a href="https://lafonditamx.com" target="_blank" rel="noopener" class="card-cta">LIVE SITE ↗</a>
                     </div>
                   </article>
 
-                  <article class="project-card">
-                    <div class="card-top">
-                      <span class="card-id">VNT-02 // PRODUCT &amp; HARDWARE</span>
-                      <span class="card-status">BUILDING</span>
+                  <article class="project-card card-surface-cream">
+                    <div>
+                      <div class="card-top">
+                        <span class="card-pill">TALENT &amp; HARDWARE</span>
+                        <span class="card-status">BUILDING</span>
+                      </div>
+                      <h4 class="card-title">SCOUT &amp; PI VOICE RIG</h4>
+                      <p class="card-desc">
+                        Student-employer matching platform Scout plus a Raspberry Pi conversational AI assistant using Python tool-calling.
+                      </p>
                     </div>
-                    <h4 class="card-title">SCOUT &amp; CYBER-PHYSICAL AI RIGS</h4>
-                    <p class="card-desc">
-                      Developing Scout—a student-employer matching web platform—alongside a custom Raspberry Pi conversational AI assistant powered by Python tool-calling.
-                    </p>
-                    <ul class="card-metrics">
-                      <li>Designed multi-dimensional candidate-fit questionnaires and isometric brand systems.</li>
-                      <li>Prototyping screen-free voice/compute hardware bridging LLMs with desktop control.</li>
-                    </ul>
                     <div class="card-footer">
                       <div class="stack-tags">
                         <span class="stack-tag">PYTHON</span>
@@ -390,30 +353,20 @@
 
             </div>
 
-            <!-- RIGHT COLUMN: STICKY 1:1 SQUARE BREAKOUT STAGE (DESKTOP) -->
-            <aside class="visual-stage-column" aria-label="Category visual schematic">
+            <!-- RIGHT COLUMN: STICKY CENTERED BREAKOUT STAGE -->
+            <aside class="visual-stage-column" aria-label="Category visual">
               <div class="square-breakout-wrapper">
-                <div class="square-cad-backdrop"></div>
-
-                <!-- Square Pop-Out 01: Climate -->
                 <div class="breakout-art-layer is-active" data-art="climate">
                   <img src="./assets/cat-climate-sq.png" alt="Retro-futuristic wind turbines rising above green hills" />
                 </div>
 
-                <!-- Square Pop-Out 02: Finance -->
                 <div class="breakout-art-layer" data-art="finance">
                   <img src="./assets/cat-finance-sq.png" alt="Retro-futuristic financial observatory and orbital rings" />
                 </div>
 
-                <!-- Square Pop-Out 03: Ventures -->
                 <div class="breakout-art-layer" data-art="ventures">
                   <img src="./assets/cat-ventures-sq.png" alt="Retro-futuristic transit, logistics, and builder console" />
                 </div>
-              </div>
-
-              <div class="stage-caption-bar">
-                <strong id="stage-caption-text">FIG 01 // CLIMATE TECH &amp; REGENERATIVE SYSTEMS</strong>
-                <span>SCROLL ↓</span>
               </div>
             </aside>
           </div>
