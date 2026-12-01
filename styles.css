@@ -818,39 +818,28 @@ h1 {
 
 .square-breakout-wrapper {
   position: relative;
-  width: 440px;
+  width: 420px;
   max-width: 100%;
-  height: 440px;
+  height: 420px;
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
 }
 
-.square-cad-backdrop {
-  position: absolute;
-  inset: 0;
-  border-radius: 28px;
-  border: 1.5px solid rgba(125, 211, 252, 0.55);
-  background: linear-gradient(160deg, rgba(13, 42, 77, 0.72) 0%, rgba(11, 29, 56, 0.9) 100%);
-  box-shadow:
-    0 24px 54px rgba(5, 14, 30, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  pointer-events: none;
-}
-
 .breakout-art-layer {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 520px; /* Fixed pixel height so every image scales identically relative to the 440px square */
+  inset: 0;
+  width: 420px;
+  max-width: 100%;
+  height: 420px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   pointer-events: none;
   opacity: 0;
   filter: blur(18px);
-  transform: scale(0.93) translateY(14px);
+  --layer-scale: 0.94;
+  --layer-y: 12px;
+  transform: scale(var(--layer-scale)) translateY(var(--layer-y));
   transition:
     opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
     filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
@@ -861,19 +850,32 @@ h1 {
 .breakout-art-layer.is-active {
   opacity: 1;
   filter: blur(0px);
-  transform: scale(1) translateY(0);
+  --layer-scale: 1;
+  --layer-y: 0px;
 }
 
 .breakout-art-layer img {
-  width: 440px;
-  max-width: 100%;
+  width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center bottom;
-  border-bottom-left-radius: 28px;
-  border-bottom-right-radius: 28px;
-  filter: drop-shadow(0 16px 28px rgba(5, 14, 30, 0.45));
+  object-position: center center;
+  transform-origin: center bottom;
+  filter: drop-shadow(0 22px 44px rgba(5, 14, 30, 0.52));
 }
+
+/* Calibrate per-image framing so the rounded square card matches across all 3 domains */
+.breakout-art-layer[data-art="climate"] img {
+  transform: translateY(-10px) scale(1.14);
+}
+
+.breakout-art-layer[data-art="finance"] img {
+  transform: translateY(-6px) scale(1.04);
+}
+
+.breakout-art-layer[data-art="ventures"] img {
+  transform: translateY(-8px) scale(1.08);
+}
+
 .stage-caption-bar {
   width: 100%;
   max-width: 460px;
