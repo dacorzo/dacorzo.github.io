@@ -1204,14 +1204,36 @@ h1 {
   overflow: hidden;
 }
 
-/* Draggable Carousel Track (No shadows, roomy sizing, no awkward edge slice) */
+/* Draggable Looping Carousel with Soft #F8F4E8 Edge Fades */
 .curation-carousel-wrap {
+  position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 0.5rem 2.5rem 0.5rem 0.25rem;
+  padding: 0.5rem 0.25rem;
   cursor: grab;
   user-select: none;
   touch-action: pan-y;
+}
+
+.curation-carousel-wrap::before,
+.curation-carousel-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 68px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.curation-carousel-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, #f8f4e8 0%, rgba(248, 244, 232, 0.72) 48%, rgba(248, 244, 232, 0) 100%);
+}
+
+.curation-carousel-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, #f8f4e8 0%, rgba(248, 244, 232, 0.72) 48%, rgba(248, 244, 232, 0) 100%);
 }
 
 .curation-carousel-wrap.is-dragging {
@@ -1222,31 +1244,26 @@ h1 {
   display: flex;
   align-items: flex-start;
   gap: 1.35rem;
-  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
-.curation-carousel-wrap.is-dragging .curation-carousel {
-  transition: none;
-}
-
 .curation-slide {
-  flex: 0 0 280px;
-  opacity: 0.62;
+  flex: 0 0 275px;
+  opacity: 0.64;
   transform: scale(0.94);
-  filter: blur(0.6px);
+  filter: blur(0.5px);
   transition:
-    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.4s ease;
+    opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.38s ease;
 }
 
 .curation-track[data-aspect="square"] .curation-slide {
-  flex: 0 0 285px;
+  flex: 0 0 280px;
 }
 
 .curation-slide:hover {
-  opacity: 0.88;
+  opacity: 0.9;
   transform: scale(0.97);
   filter: blur(0px);
 }
@@ -1262,7 +1279,7 @@ h1 {
   width: 100%;
   aspect-ratio: 3 / 4;
   border-radius: 18px;
-  border: 1.5px solid rgba(19, 56, 99, 0.35);
+  border: 1.5px solid rgba(19, 56, 99, 0.32);
   background-color: #efe9d8;
   overflow: hidden;
   display: flex;
