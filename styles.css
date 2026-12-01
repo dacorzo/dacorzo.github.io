@@ -818,9 +818,11 @@ h1 {
 
 .square-breakout-wrapper {
   position: relative;
-  width: 100%;
-  max-width: 460px;
+  width: 440px;
+  max-width: 100%;
+  height: 440px;
   aspect-ratio: 1 / 1;
+  flex-shrink: 0;
 }
 
 .square-cad-backdrop {
@@ -840,7 +842,8 @@ h1 {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 124%; /* Extends 24% above top edge of the 1:1 square */
+  width: 100%;
+  height: 520px; /* Fixed pixel height so every image scales identically relative to the 440px square */
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -862,15 +865,15 @@ h1 {
 }
 
 .breakout-art-layer img {
-  width: 100%;
+  width: 440px;
+  max-width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: bottom center;
+  object-position: center bottom;
   border-bottom-left-radius: 28px;
   border-bottom-right-radius: 28px;
   filter: drop-shadow(0 16px 28px rgba(5, 14, 30, 0.45));
 }
-
 .stage-caption-bar {
   width: 100%;
   max-width: 460px;
