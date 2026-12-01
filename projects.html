@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &amp; Ventures — David Corzo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=JetBrains+Mono:wght@400;500;700&family=Prosto+One&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+
+  <style>
+    /* ================= PROJECTS SUB-PAGE STYLES ================= */
+    body.subpage-blueprint {
+      min-height: 100vh;
+      background-color: var(--bp-blue-base);
+      background-image:
+        linear-gradient(to right, var(--bp-line-strong) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bp-line-strong) 1px, transparent 1px),
+        linear-gradient(to right, var(--bp-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px),
+        radial-gradient(circle at 20% 20%, #245d9e 0%, var(--bp-blue-deep) 100%);
+      background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px, 100% 100%;
+      background-attachment: fixed;
+      color: #ffffff;
+      padding: 6.25rem 2rem 4rem 2rem;
+    }
+
+    .subpage-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      border: 1.5px solid var(--bp-line-strong);
+      padding: 3rem 3.25rem;
+      background: rgba(19, 56, 99, 0.28);
+    }
+
+    .subpage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px dashed var(--bp-line-strong);
+    }
+
+    .back-schematic-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--bp-cyan);
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: rgba(13, 42, 77, 0.65);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-schematic-link:hover {
+      transform: translateX(-3px);
+      border-color: var(--pin-gold);
+      color: var(--pin-gold);
+    }
+
+    .sheet-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .subpage-header {
+      margin-bottom: 2.25rem;
+    }
+
+    .subpage-header h1 {
+      font-family: 'BBH Bartle', sans-serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 3.8vw, 3.5rem);
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      color: var(--pin-gold);
+      background: none;
+      -webkit-background-clip: initial;
+      background-clip: initial;
+      filter: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .subpage-kicker {
+      font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+      color: var(--bp-cyan);
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+    }
+
+    .subpage-intro {
+      max-width: 68ch;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(13, 42, 77, 0.65);
+      border: 1.5px solid rgba(125, 211, 252, 0.35);
+      padding: 0.55rem 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--bp-cyan);
+      color: #ffffff;
+    }
+
+    .filter-btn.active {
+      background: var(--pin-gold);
+      border-color: var(--pin-gold);
+      color: #0f172a;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.5rem 1.6rem;
+      border: 1.5px solid rgba(125, 211, 252, 0.42);
+      background: rgba(13, 42, 77, 0.68);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 26px rgba(8, 22, 46, 0.3);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pin-gold);
+      background: rgba(24, 68, 122, 0.78);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+    }
+
+    .card-id {
+      color: var(--bp-cyan);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .card-status {
+      padding: 0.2rem 0.55rem;
+      border: 1px solid rgba(229, 169, 60, 0.65);
+      color: var(--pin-gold);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.68rem;
+    }
+
+    .card-title {
+      font-family: 'BBH Bartle', sans-serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      color: var(--pin-gold);
+      margin-top: 0.55rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--bp-cyan);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1rem;
+    }
+
+    .card-metrics {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      font-size: 0.83rem;
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .card-metrics li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card-metrics li::before {
+      content: "▸";
+      color: var(--pin-gold);
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.4;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .stack-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.2rem 0.48rem;
+    }
+
+    .card-cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: #0f172a;
+      background: var(--bp-cyan);
+      padding: 0.35rem 0.7rem;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .card-cta:hover {
+      background: var(--pin-gold);
+      transform: translateX(2px);
+    }
+
+    /* Subpage Footer Nav */
+    .subpage-footer-nav {
+      margin-top: 2.75rem;
+      padding-top: 1.5rem;
+      border-top: 1.5px solid var(--bp-line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .next-module-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: #0f172a;
+      background: var(--pin-gold);
+      padding: 0.7rem 1.2rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .next-module-btn:hover {
+      background: #ffffff;
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 960px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      body.subpage-blueprint {
+        padding: 4.75rem 0.9rem 3rem 0.9rem;
+      }
+      .subpage-frame {
+        padding: 1.5rem 1.1rem;
+      }
+      .subpage-header h1 {
+        font-size: clamp(1.3rem, 5.6vw, 2.2rem) !important;
+      }
+      .card-title {
+        font-size: 1.02rem;
+      }
+    }
+  </style>
+</head>
+<body class="subpage-blueprint">
+  <!-- SVG Displacement Filter for Liquid Glass Edge Refraction -->
+  <svg class="liquid-glass-svg" width="240" height="46" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-refraction" x="-10%" y="-10%" width="120%" height="120%">
+        <feImage
+          id="liquid-glass-map"
+          x="0"
+          y="0"
+          width="240"
+          height="46"
+          preserveAspectRatio="none"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='46'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='55%25'%3E%3Cstop offset='65%25' stop-color='rgb(128,128,128)'/%3E%3Cstop offset='100%25' stop-color='rgb(185,95,128)'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='240' height='46' rx='23' fill='url(%23g)'/%3E%3C/svg%3E"
+          result="dispMap"
+        />
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blurred" />
+        <feDisplacementMap
+          in="blurred"
+          in2="dispMap"
+          scale="16"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- FLOATING LIQUID GLASS PILLS -->
+  <nav class="floating-nav" aria-label="Primary navigation">
+    <a href="./index.html" class="liquid-pill" aria-label="David Corzo — Back to home">
+      <img src="./assets/david-corzo-logo.png" alt="David Corzo" class="liquid-pill-logo" />
+    </a>
+
+    <a href="mailto:hello@dacorzo.com" class="liquid-pill liquid-pill-cta">
+      <span>Let&rsquo;s get in touch</span>
+    </a>
+  </nav>
+
+  <main class="subpage-frame">
+    <!-- Corner Registration Crosshairs -->
+    <span class="bp-crosshair top-left" aria-hidden="true">+</span>
+    <span class="bp-crosshair top-right" aria-hidden="true">+</span>
+    <span class="bp-crosshair bottom-left" aria-hidden="true">+</span>
+    <span class="bp-crosshair bottom-right" aria-hidden="true">+</span>
+
+    <!-- Top Return Bar -->
+    <div class="subpage-topbar">
+      <a href="./index.html#about" class="back-schematic-link">← RETURN TO MASTER BLUEPRINT</a>
+      <span class="sheet-meta">MODULE 01 // BUILT SYSTEMS &amp; VENTURES</span>
+    </div>
+
+    <!-- Header -->
+    <header class="subpage-header">
+      <h1>PROJECTS &amp;<br>VENTURES</h1>
+      <p class="subpage-kicker">SHIPPED SYSTEMS // QUANTITATIVE INTELLIGENCE // LIVE OPERATIONS</p>
+      <p class="subpage-intro">
+        A schematic log of ventures founded, analytical architectures deployed, and hardware-software prototypes engineered from first principles across climate tech, finance, and consumer logistics.
+      </p>
+    </header>
+
+    <!-- Domain Filters -->
+    <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+      <button type="button" class="filter-btn active" data-filter="all">ALL SYSTEMS [06]</button>
+      <button type="button" class="filter-btn" data-filter="climate-quant">CLIMATE &amp; QUANT</button>
+      <button type="button" class="filter-btn" data-filter="ventures-ops">VENTURES &amp; OPS</button>
+      <button type="button" class="filter-btn" data-filter="hardware-ai">HARDWARE &amp; AI</button>
+    </div>
+
+    <!-- Schematic Project Cards -->
+    <section class="projects-grid" id="projects-grid">
+
+      <!-- 01 -->
+      <article class="project-card" data-category="climate-quant">
+        <div>
+          <div class="card-top">
+            <span class="card-id">SYS-01 // CAPITAL MAPPING</span>
+            <span class="card-status">PUBLISHED</span>
+          </div>
+          <h2 class="card-title">REGENERATIVE AGTECH CAPITAL INDEX</h2>
+          <p class="card-role">CLIMATE TECH VENTURE REVIEW // RESEARCH &amp; BI</p>
+          <p class="card-desc">
+            Interactive investment intelligence platform and analytical report mapping capital gaps, syndicate behavior, and regional funding disparities across North American regenerative agriculture.
+          </p>
+          <ul class="card-metrics">
+            <li>Audited 68 regenerative agriculture startups and 250+ institutional &amp; angel investors.</li>
+            <li>Informed the thesis and structure for an early-stage climate tech accelerator targeting underfunded regions.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="stack-tags">
+            <span class="stack-tag">TABLEAU PUBLIC</span>
+            <span class="stack-tag">PYTHON</span>
+            <span class="stack-tag">PANDAS</span>
+            <span class="stack-tag">VC ANALYTICS</span>
+          </div>
+          <a href="https://github.com/dacorzo" target="_blank" rel="noopener" class="card-cta">INSPECT ↗</a>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="project-card" data-category="ventures-ops">
+        <div>
+          <div class="card-top">
+            <span class="card-id">SYS-02 // LIVE VENTURE</span>
+            <span class="card-status">OPERATING</span>
+          </div>
+          <h2 class="card-title">LA FONDITA MEAL-PREP LOGISTICS</h2>
+          <p class="card-role">CO-FOUNDER // PRODUCT, COMMERCE &amp; OPERATIONS</p>
+          <p class="card-desc">
+            End-to-end prepared meal subscription and campus delivery operation serving university students and office workers in Mexico City—built from zero to recurring customer deliveries.
+          </p>
+          <ul class="card-metrics">
+            <li>Engineered subscription checkout flows, unit economics, packaging standards, and batch fulfillment routes.</li>
+            <li>Scaled from initial recipe testing to live recurring customer cohorts in September 2026.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="stack-tags">
+            <span class="stack-tag">E-COMMERCE</span>
+            <span class="stack-tag">UNIT ECONOMICS</span>
+            <span class="stack-tag">LOGISTICS</span>
+            <span class="stack-tag">BRANDING</span>
+          </div>
+          <a href="https://lafonditamx.com" target="_blank" rel="noopener" class="card-cta">LIVE SITE ↗</a>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="project-card" data-category="ventures-ops">
+        <div>
+          <div class="card-top">
+            <span class="card-id">SYS-03 // TALENT MATCHING</span>
+            <span class="card-status">IN DEVELOPMENT</span>
+          </div>
+          <h2 class="card-title">SCOUT RECRUITMENT ENGINE</h2>
+          <p class="card-role">BUILDER // PRODUCT ARCHITECTURE &amp; UX</p>
+          <p class="card-desc">
+            Student-employer matching web application combining structured candidate-fit questionnaires with an isometric camping visual system to streamline early-career hiring.
+          </p>
+          <ul class="card-metrics">
+            <li>Designed multi-dimensional candidate questionnaires and employer matching workflows.</li>
+            <li>Built rapid full-stack prototypes pairing custom isometric visual assets with no-code databases.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="stack-tags">
+            <span class="stack-tag">SOFTR</span>
+            <span class="stack-tag">CLAUDE CODE</span>
+            <span class="stack-tag">PRODUCT DESIGN</span>
+          </div>
+          <a href="https://github.com/dacorzo" target="_blank" rel="noopener" class="card-cta">INSPECT ↗</a>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="project-card" data-category="climate-quant">
+        <div>
+          <div class="card-top">
+            <span class="card-id">SYS-04 // AUTOMATION PIPELINE</span>
+            <span class="card-status">DEPLOYED</span>
+          </div>
+          <h2 class="card-title">COMPETITIVE INTELLIGENCE SCRAPER</h2>
+          <p class="card-role">SYSTEMS BUILDER // DATA ENGINEERING</p>
+          <p class="card-desc">
+            Automated market-surveillance pipeline ingesting real-time RSS intelligence feeds into structured spreadsheets to track funding rounds, product launches, and cybersecurity market shifts.
+          </p>
+          <ul class="card-metrics">
+            <li>Eliminated manual daily news monitoring through scheduled Google Apps Script ingestion and deduplication.</li>
+            <li>Delivered clean, filterable executive intelligence tables for leadership decision-making.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="stack-tags">
+            <span class="stack-tag">APPS SCRIPT</span>
+            <span class="stack-tag">RSS / XML</span>
+            <span class="stack-tag">GOOGLE SHEETS</span>
+          </div>
+          <a href="https://github.com/dacorzo" target="_blank" rel="noopener" class="card-cta">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="project-card" data-category="hardware-ai">
+        <div>
+          <div class="card-top">
+            <span class="card-id">SYS-05 // CYBER-PHYSICAL</span>
+            <span class="card-status">PROTOTYPING</span>
+          </div>
+          <h2 class="card-title">RASPBERRY PI CONVERSATIONAL AGENT</h2>
+          <p class="card-role">DIY HARDWARE // EMBEDDED AI &amp; TOOL-CALLING</p>
+          <p class="card-desc">
+            Custom physical AI speaker and desktop-control assistant running on Raspberry Pi, bridging low-latency voice interfaces with Python LLM function-calling and local OS actions.
+          </p>
+          <ul class="card-metrics">
+            <li>Architected modular Python tool-calling loops to execute system commands and conversational queries.</li>
+            <li>Designed for tactile, screen-free interaction on a physical desk footprint.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="stack-tags">
+            <span class="stack-tag">PYTHON</span>
+            <span class="stack-tag">RASPBERRY PI</span>
+            <span class="stack-tag">LLM AGENTS</span>
+            <span class="stack-tag">DOCKER</span>
+          </div>
+          <a href="https://github.com/dacorzo" target="_blank" rel="noopener" class="card-cta">GITHUB ↗</a>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="project-card" data-category="climate-quant">
+        <div>
+          <div class="card-top">
+            <span class="card-id">SYS-06 // BIOTECH &amp; CARBON</span>
+            <span class="card-status">ALUMNI VENTURE</span>
+          </div>
+          <h2 class="card-title">MICROALGAE CARBON SEQUESTRATION</h2>
+          <p class="card-role">FOUNDER // CLIMATE HARDWARE &amp; ECOSYSTEM</p>
+          <p class="card-desc">
+            Founded an early-stage climate venture utilizing biological microalgae photobioreactors to capture and offset transportation carbon emissions, alongside organizing a regional climate tech conference.
+          </p>
+          <ul class="card-metrics">
+            <li>Developed biological carbon-capture unit prototypes and transportation offset models.</li>
+            <li>Convened founders, researchers, and climate investors at a dedicated climate tech conference.</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="stack-tags">
+            <span class="stack-tag">CARBON MARKETS</span>
+            <span class="stack-tag">BIOTECH</span>
+            <span class="stack-tag">CLIMATE TECH</span>
+          </div>
+          <a href="./dossier.html" class="card-cta">DOSSIER ↗</a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Bottom Module Navigation -->
+    <footer class="subpage-footer-nav">
+      <a href="./index.html#about" class="back-schematic-link">← MASTER BLUEPRINT</a>
+      <a href="./dossier.html" class="next-module-btn">NEXT: MODULE 02 / DOSSIER &amp; CV →</a>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.project-card');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const filter = btn.dataset.filter;
+          cards.forEach((card) => {
+            if (filter === 'all' || card.dataset.category === filter) {
+              card.classList.remove('is-hidden');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
