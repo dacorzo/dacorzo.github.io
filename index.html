@@ -11,7 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=BBH+Bartle&family=JetBrains+Mono:wght@400;500;700&family=Prosto+One&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles.css?v=16" />
+  <link rel="stylesheet" href="./styles.css?v=17" />
 </head>
 <body>
 <!-- SVG Displacement Filter for Liquid Glass Edge Refraction -->
@@ -808,7 +808,7 @@
     })();
   </script>
 
-<!-- Section 05: Looping Draggable & Clickable Curations Carousel -->
+<!-- Section 05: Center-Focused Looping Draggable & Clickable Curations Carousel -->
   <script>
     (() => {
       const DESCRIPTIONS = {
@@ -866,7 +866,6 @@
         const count = originalSlides.length;
         if (!count || !rail || !carousel || !wrap) return;
 
-        // Triple slides [cloneSetA | originalSet | cloneSetB] so the first item appears on the right near the end
         const beforeClones = originalSlides.map((s) => {
           const clone = s.cloneNode(true);
           clone.classList.remove('is-active');
@@ -896,38 +895,32 @@
           return dot;
         });
 
-        // virtualIndex starts at `count` (first item of the middle set)
         let virtualIndex = count;
-        let currentOffset = 0;
+        let currentTranslateX = 0;
         let dragStartX = 0;
-        let dragStartOffset = 0;
+        let dragStartTranslateX = 0;
         let isDragging = false;
         let hasDragged = false;
+        let pointerCaptured = false;
 
         function getStep() {
           const slideWidth = allSlides[0].offsetWidth;
-          const gap = parseFloat(getComputedStyle(carousel).gap) || 21.6;
+          const gap = parseFloat(getComputedStyle(carousel).gap) || 18.4;
           return slideWidth + gap;
         }
 
-        function normalizeVirtualIndex(vIdx) {
-          if (vIdx >= count * 2) {
-            const wrapped = vIdx - count;
-            setCarouselOffset(wrapped * getStep(), false);
-            return wrapped;
-          }
-          if (vIdx < count) {
-            const wrapped = vIdx + count;
-            setCarouselOffset(wrapped * getStep(), false);
-            return wrapped;
-          }
-          return vIdx;
+        function getCenterOffsetForIndex(vIdx) {
+          const slideWidth = allSlides[0].offsetWidth;
+          const step = getStep();
+          const slideCenter = vIdx * step + slideWidth / 2;
+          const viewportCenter = wrap.clientWidth / 2;
+          return viewportCenter - slideCenter;
         }
 
-        function setCarouselOffset(offset, animate = true) {
-          currentOffset = offset;
+        function setTranslateX(tx, animate = true) {
+          currentTranslateX = tx;
           carousel.style.transition = animate ? 'transform 0.52s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
-          carousel.style.transform = `translate3d(-${currentOffset}px, 0, 0)`;
+          carousel.style.transform = `translate3d(${currentTranslateX}px, 0, 0)`;
         }
 
         function getRealIndex(vIdx) {
@@ -955,7 +948,7 @@
           const realIdx = getRealIndex(vIdx);
 
           allSlides.forEach((slide, idx) => {
-            slide.classList.toggle('is-active', getRealIndex(idx) === realIdx);
+            slide.classList.toggle('is-active', idx === vIdx);
           });
 
           dots.forEach((dot, idx) => {
@@ -969,16 +962,27 @@
           }
         }
 
+        function normalizeIfNeeded() {
+          if (virtualIndex >= count * 2) {
+            virtualIndex -= count;
+            applyVisualState(virtualIndex, false);
+            setTranslateX(getCenterOffsetForIndex(virtualIndex), false);
+          } else if (virtualIndex < count) {
+            virtualIndex += count;
+            applyVisualState(virtualIndex, false);
+            setTranslateX(getCenterOffsetForIndex(virtualIndex), false);
+          }
+        }
+
         function goToVirtualIndex(targetVIdx, animate = true) {
           const prevReal = getRealIndex(virtualIndex);
           virtualIndex = targetVIdx;
           const nextReal = getRealIndex(virtualIndex);
           applyVisualState(virtualIndex, prevReal !== nextReal || !titleEl.textContent);
-          setCarouselOffset(virtualIndex * getStep(), animate);
+          setTranslateX(getCenterOffsetForIndex(virtualIndex), animate);
         }
 
         function goToRealIndex(realIdx, animate = true) {
-          // Pick nearest equivalent virtual slot to current position for smooth travel
           const currentMod = getRealIndex(virtualIndex);
           let delta = realIdx - currentMod;
           if (delta > count / 2) delta -= count;
@@ -988,16 +992,13 @@
 
         carousel.addEventListener('transitionend', (e) => {
           if (e.target !== carousel || e.propertyName !== 'transform') return;
-          const normalized = normalizeVirtualIndex(virtualIndex);
-          if (normalized !== virtualIndex) {
-            virtualIndex = normalized;
-            applyVisualState(virtualIndex, false);
-          }
+          normalizeIfNeeded();
         });
 
         allSlides.forEach((slide, vIdx) => {
-          slide.addEventListener('click', () => {
+          slide.addEventListener('click', (e) => {
             if (hasDragged) return;
+            e.preventDefault();
             goToVirtualIndex(vIdx, true);
           });
         });
@@ -1005,28 +1006,41 @@
         wrap.addEventListener('pointerdown', (e) => {
           isDragging = true;
           hasDragged = false;
+          pointerCaptured = false;
           dragStartX = e.clientX;
-          dragStartOffset = currentOffset;
-          wrap.classList.add('is-dragging');
-          wrap.setPointerCapture(e.pointerId);
+          dragStartTranslateX = currentTranslateX;
         });
 
         wrap.addEventListener('pointermove', (e) => {
           if (!isDragging) return;
           const dx = e.clientX - dragStartX;
-          if (Math.abs(dx) > 6) hasDragged = true;
-          setCarouselOffset(dragStartOffset - dx, false);
+          if (Math.abs(dx) > 6) {
+            hasDragged = true;
+            wrap.classList.add('is-dragging');
+            if (!pointerCaptured && wrap.setPointerCapture) {
+              wrap.setPointerCapture(e.pointerId);
+              pointerCaptured = true;
+            }
+            setTranslateX(dragStartTranslateX + dx, false);
+          }
         });
 
         function endDrag(e) {
           if (!isDragging) return;
           isDragging = false;
           wrap.classList.remove('is-dragging');
-          if (wrap.hasPointerCapture && wrap.hasPointerCapture(e.pointerId)) {
+          if (pointerCaptured && wrap.hasPointerCapture && wrap.hasPointerCapture(e.pointerId)) {
             wrap.releasePointerCapture(e.pointerId);
           }
+          pointerCaptured = false;
+
+          if (!hasDragged) return;
+
           const step = getStep();
-          const snappedVIdx = Math.round(currentOffset / step);
+          const slideWidth = allSlides[0].offsetWidth;
+          const viewportCenter = wrap.clientWidth / 2;
+          const carouselOriginAtCenter = viewportCenter - currentTranslateX - slideWidth / 2;
+          const snappedVIdx = Math.round(carouselOriginAtCenter / step);
           goToVirtualIndex(snappedVIdx, true);
         }
 
@@ -1034,13 +1048,12 @@
         wrap.addEventListener('pointercancel', endDrag);
 
         window.addEventListener('resize', () => {
-          setCarouselOffset(virtualIndex * getStep(), false);
+          setTranslateX(getCenterOffsetForIndex(virtualIndex), false);
         }, { passive: true });
 
-        // Initialize centered on item 1 of middle loop
         requestAnimationFrame(() => {
-          setCarouselOffset(count * getStep(), false);
-          applyVisualState(count, true);
+          applyVisualState(virtualIndex, true);
+          setTranslateX(getCenterOffsetForIndex(virtualIndex), false);
         });
       });
     })();
