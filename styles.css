@@ -532,17 +532,113 @@ h1 {
   position: relative;
   z-index: 3;
   width: 100%;
-  background-color: var(--bp-blue-base);
-  background-image:
-    linear-gradient(to right, var(--bp-line-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--bp-line-strong) 1px, transparent 1px),
-    linear-gradient(to right, var(--bp-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px),
-    radial-gradient(circle at 75% 35%, #245d9e 0%, var(--bp-blue-deep) 100%);
-  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px, 100% 100%;
-  border-top: 1.5px solid rgba(125, 211, 252, 0.55);
+  background-color: #f8f4e8;
+  border-top: 1.5px solid rgba(19, 56, 99, 0.22);
+  color: #13294b;
+  padding: 5.5rem 2rem 5.5rem 2rem;
+}
+
+.projects-showcase-section .projects-frame {
+  border-color: rgba(19, 56, 99, 0.25);
+  background: rgba(255, 252, 244, 0.72);
+}
+
+.projects-showcase-section .bp-crosshair {
+  color: rgba(19, 56, 99, 0.35);
+}
+
+.projects-showcase-section .projects-header-bar {
+  border-bottom-color: rgba(19, 56, 99, 0.25);
+}
+
+.projects-showcase-section .projects-main-title,
+.projects-showcase-section .chapter-title {
+  color: #b86b14;
+}
+
+.projects-showcase-section .projects-main-kicker,
+.projects-showcase-section .chapter-index,
+.projects-showcase-section .card-id,
+.projects-showcase-section .stage-caption-bar {
+  color: #1b4b82;
+}
+
+.projects-showcase-section .chapter-summary,
+.projects-showcase-section .card-desc,
+.projects-showcase-section .card-metrics {
+  color: #1e3352;
+}
+
+.projects-showcase-section .card-title {
+  color: #102340;
+}
+
+.projects-showcase-section .chapter-pill {
+  color: #13294b;
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(19, 56, 99, 0.28);
+}
+
+.projects-showcase-section .chapter-pill.is-active {
+  background: #13294b;
+  border-color: #13294b;
+  color: #f8f4e8;
+}
+
+.projects-showcase-section .project-card {
+  background: #ffffff;
+  border-color: rgba(19, 56, 99, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 24px rgba(19, 41, 75, 0.08);
+}
+
+.projects-showcase-section .project-card:hover {
+  background: #fffdf8;
+  border-color: #b86b14;
+}
+
+.projects-showcase-section .card-status {
+  color: #9a5508;
+  border-color: rgba(184, 107, 20, 0.55);
+  background: rgba(229, 169, 60, 0.14);
+}
+
+.projects-showcase-section .card-metrics {
+  border-top-color: rgba(19, 56, 99, 0.18);
+}
+
+.projects-showcase-section .card-metrics li::before {
+  color: #b86b14;
+}
+
+.projects-showcase-section .card-footer {
+  border-top-color: rgba(19, 56, 99, 0.14);
+}
+
+.projects-showcase-section .stack-tag {
+  color: #13294b;
+  background: rgba(19, 56, 99, 0.07);
+  border-color: rgba(19, 56, 99, 0.2);
+}
+
+.projects-showcase-section .card-cta {
+  color: #f8f4e8;
+  background: #13294b;
+}
+
+.projects-showcase-section .card-cta:hover {
   color: #ffffff;
-  padding: 4.5rem 2rem 5.5rem 2rem;
+  background: #b86b14;
+}
+
+.projects-showcase-section .stage-caption-bar {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(19, 56, 99, 0.3);
+}
+
+.projects-showcase-section .stage-caption-bar strong {
+  color: #b86b14;
 }
 
 .projects-frame {
