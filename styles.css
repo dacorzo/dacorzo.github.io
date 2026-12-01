@@ -526,6 +526,431 @@ h1 {
   line-height: 1.52;
   color: rgba(255, 255, 255, 0.9);
 }
+
+/* ================= SECTION 03: PROJECTS & VENTURES SHOWCASE ================= */
+.projects-showcase-section {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background-color: var(--bp-blue-base);
+  background-image:
+    linear-gradient(to right, var(--bp-line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-line-strong) 1px, transparent 1px),
+    linear-gradient(to right, var(--bp-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px),
+    radial-gradient(circle at 75% 35%, #245d9e 0%, var(--bp-blue-deep) 100%);
+  background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px, 100% 100%;
+  border-top: 1.5px solid rgba(125, 211, 252, 0.55);
+  color: #ffffff;
+  padding: 4.5rem 2rem 5.5rem 2rem;
+}
+
+.projects-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  border: 1.5px solid var(--bp-line-strong);
+  padding: 3rem 3.25rem 3.5rem 3.25rem;
+  background: rgba(19, 56, 99, 0.24);
+}
+
+.projects-header-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px dashed var(--bp-line-strong);
+}
+
+.projects-main-title {
+  font-family: 'BBH Bartle', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+  color: var(--pin-gold);
+  margin-bottom: 0.4rem;
+}
+
+.projects-main-kicker {
+  font-size: clamp(0.9rem, 1.35vw, 1.2rem);
+  color: var(--bp-cyan);
+  letter-spacing: 0.06em;
+}
+
+.chapter-jump-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.chapter-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  background: rgba(13, 42, 77, 0.6);
+  transition: all 0.22s ease;
+}
+
+.chapter-pill:hover {
+  color: #ffffff;
+  border-color: var(--bp-cyan);
+}
+
+.chapter-pill.is-active {
+  background: var(--pin-gold);
+  border-color: var(--pin-gold);
+  color: #0f172a;
+}
+
+/* Split Screen: Left Scroll Chapters / Right Sticky 1:1 Square */
+.scrolly-split {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.chapters-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6.5rem;
+}
+
+.category-chapter {
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.35rem;
+  scroll-margin-top: 6rem;
+  opacity: 0.42;
+  transition: opacity 0.45s ease;
+}
+
+.category-chapter.is-active {
+  opacity: 1;
+}
+
+.chapter-header {
+  border-left: 3px solid var(--pin-gold);
+  padding-left: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.chapter-index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--bp-cyan);
+  display: block;
+  margin-bottom: 0.28rem;
+}
+
+.chapter-title {
+  font-family: 'BBH Bartle', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.2vw, 2.05rem);
+  line-height: 1.12;
+  color: var(--pin-gold);
+  margin-bottom: 0.4rem;
+}
+
+.chapter-summary {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 54ch;
+}
+
+.chapter-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.45rem 1.55rem;
+  border: 1.5px solid rgba(125, 211, 252, 0.42);
+  background: rgba(13, 42, 77, 0.74);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(8, 22, 46, 0.32);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.project-card:hover {
+  transform: translateX(5px);
+  border-color: var(--pin-gold);
+  background: rgba(24, 68, 122, 0.86);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.card-id {
+  color: var(--bp-cyan);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.card-status {
+  padding: 0.18rem 0.5rem;
+  border: 1px solid rgba(229, 169, 60, 0.65);
+  color: var(--pin-gold);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-size: 0.66rem;
+}
+
+.card-title {
+  font-family: 'BBH Bartle', sans-serif;
+  font-weight: 400;
+  font-size: 1.08rem;
+  line-height: 1.22;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.card-metrics {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.22);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.card-metrics li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.card-metrics li::before {
+  content: "▸";
+  color: var(--pin-gold);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.stack-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.18rem 0.45rem;
+}
+
+.card-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: #0f172a;
+  background: var(--bp-cyan);
+  padding: 0.34rem 0.68rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.card-cta:hover {
+  background: var(--pin-gold);
+  transform: translateX(2px);
+}
+
+/* Right Column: Sticky 1:1 Square Breakout Frame (Desktop) */
+.visual-stage-column {
+  position: sticky;
+  top: 5.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2.75rem; /* Headroom for object breaking out of the top edge */
+}
+
+.square-breakout-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1 / 1;
+}
+
+.square-cad-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  border: 1.5px solid rgba(125, 211, 252, 0.55);
+  background: linear-gradient(160deg, rgba(13, 42, 77, 0.72) 0%, rgba(11, 29, 56, 0.9) 100%);
+  box-shadow:
+    0 24px 54px rgba(5, 14, 30, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+.breakout-art-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 124%; /* Extends 24% above top edge of the 1:1 square */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(18px);
+  transform: scale(0.93) translateY(14px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+.breakout-art-layer.is-active {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1) translateY(0);
+}
+
+.breakout-art-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  filter: drop-shadow(0 16px 28px rgba(5, 14, 30, 0.45));
+}
+
+.stage-caption-bar {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 1rem;
+  padding: 0.65rem 0.95rem;
+  border: 1px dashed rgba(125, 211, 252, 0.45);
+  background: rgba(13, 42, 77, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--bp-cyan);
+}
+
+.stage-caption-bar strong {
+  color: var(--pin-gold);
+  letter-spacing: 0.05em;
+}
+
+/* Mobile Rectangular Breakout Box (Hidden on Desktop) */
+.mobile-breakout-rect {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .scrolly-split {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .visual-stage-column {
+    display: none;
+  }
+  .category-chapter {
+    min-height: auto;
+    opacity: 1;
+  }
+  .mobile-breakout-rect {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 2rem 0 0.75rem 0;
+  }
+  .rect-cad-backdrop {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    border: 1.5px solid rgba(125, 211, 252, 0.5);
+    background: linear-gradient(160deg, rgba(13, 42, 77, 0.72) 0%, rgba(11, 29, 56, 0.9) 100%);
+  }
+  .mobile-breakout-rect img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 122%;
+    object-fit: contain;
+    object-position: bottom center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .projects-showcase-section {
+    padding: 3rem 0.9rem 3.5rem 0.9rem;
+  }
+  .projects-frame {
+    padding: 1.5rem 1.1rem;
+  }
+  .projects-main-title {
+    font-size: clamp(1.25rem, 5.4vw, 2.1rem) !important;
+  }
+  .chapters-column {
+    gap: 3.5rem;
+  }
+}
+
 /* ================= RESPONSIVE BREAKPOINTS ================= */
 @media (max-width: 1200px) {
   .blueprint-section {
