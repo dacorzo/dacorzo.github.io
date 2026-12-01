@@ -1058,6 +1058,261 @@ h1 {
   }
 }
 
+/* ================= SECTION 05: CURATIONS CAROUSELS ================= */
+.curations-section {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background-color: #f8f4e8;
+  border-top: 1.5px solid rgba(19, 56, 99, 0.22);
+  color: #133863;
+  padding: 5.5rem 2rem 6.5rem 2rem;
+}
+
+.curations-container {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5.5rem;
+}
+
+.curations-section-header {
+  padding-bottom: 1.25rem;
+  border-bottom: 1.5px solid rgba(19, 56, 99, 0.25);
+}
+
+.curations-main-title {
+  font-family: 'BBH Bartle', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  line-height: 1.04;
+  color: #133863;
+}
+
+.curation-track {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Alternate order: Movies & Series puts text on right, carousel on left */
+.curation-track.layout-text-right .curation-carousel-wrap {
+  order: 1;
+}
+
+.curation-track.layout-text-right .curation-stage-panel {
+  order: 2;
+}
+
+/* Left / Right Editorial Stage Panel + Vertical Rail */
+.curation-stage-panel {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.curation-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 220px;
+  padding: 0.25rem 0;
+}
+
+.curation-rail::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background-color: rgba(19, 56, 99, 0.25);
+  z-index: 0;
+}
+
+.rail-dot {
+  position: relative;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #133863;
+  background-color: #f8f4e8;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+
+.rail-dot.is-active {
+  width: 18px;
+  height: 18px;
+  background-color: #133863;
+  color: #f8f4e8;
+  font-family: 'Prosto One', sans-serif;
+  font-size: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(1.08);
+}
+
+.curation-copy {
+  transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.32s ease;
+}
+
+.curation-copy.is-swapping {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(8px);
+}
+
+.curation-item-title {
+  font-family: 'BBH Bartle', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.5vw, 2.35rem);
+  line-height: 1.12;
+  color: #133863;
+  margin-bottom: 0.45rem;
+}
+
+.curation-item-subtitle {
+  font-family: 'Prosto One', sans-serif;
+  font-size: 0.92rem;
+  color: #b86b14;
+  margin-bottom: 1.15rem;
+}
+
+.curation-item-desc {
+  font-family: 'Prosto One', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #193152;
+  max-width: 46ch;
+}
+
+.curation-item-desc.is-four-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Carousel Track */
+.curation-carousel-wrap {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.75rem 0.25rem;
+}
+
+.curation-carousel {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.curation-slide {
+  flex: 0 0 245px;
+  cursor: pointer;
+  opacity: 0.58;
+  transform: scale(0.92) translateY(14px);
+  filter: blur(1px);
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s ease;
+}
+
+.curation-track[data-aspect="square"] .curation-slide {
+  flex: 0 0 250px;
+}
+
+.curation-slide:hover {
+  opacity: 0.85;
+  transform: scale(0.96) translateY(6px);
+  filter: blur(0px);
+}
+
+.curation-slide.is-active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0px);
+}
+
+.curation-art-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  border: 1.5px solid #133863;
+  background-color: #133863;
+  color: #f8f4e8;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 28px rgba(19, 56, 99, 0.14);
+}
+
+.curation-track[data-aspect="square"] .curation-art-box {
+  aspect-ratio: 1 / 1;
+}
+
+.curation-slide.is-active .curation-art-box {
+  border-color: #e5a93c;
+  box-shadow: 0 20px 38px rgba(19, 56, 99, 0.24);
+}
+
+.curation-art-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.curation-monogram {
+  font-family: 'BBH Bartle', sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.05em;
+  color: #e5a93c;
+}
+
+@media (max-width: 960px) {
+  .curation-track,
+  .curation-track.layout-text-right {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .curation-track.layout-text-right .curation-carousel-wrap,
+  .curation-track.layout-text-right .curation-stage-panel {
+    order: initial;
+  }
+  .curation-slide,
+  .curation-track[data-aspect="square"] .curation-slide {
+    flex: 0 0 190px;
+  }
+}
+
+@media (max-width: 900px) {
+  .curations-section {
+    padding: 4rem 0.9rem 4.5rem 0.9rem;
+  }
+  .curations-container {
+    gap: 3.75rem;
+  }
+  .curation-main-title {
+    font-size: clamp(1.5rem, 6.5vw, 2.4rem) !important;
+  }
+}
+
 /* ================= RESPONSIVE BREAKPOINTS ================= */
 @media (max-width: 1200px) {
   .blueprint-section {
