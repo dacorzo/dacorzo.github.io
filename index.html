@@ -514,11 +514,10 @@
       const chapters = Array.from(document.querySelectorAll('.category-chapter'));
       const artLayers = Array.from(document.querySelectorAll('.breakout-art-layer'));
       const pills = Array.from(document.querySelectorAll('.chapter-pill'));
-      const captionText = document.getElementById('stage-caption-text');
 
       if (!chapters.length) return;
 
-      function activateChapter(chapterKey, labelText) {
+      function activateChapter(chapterKey) {
         chapters.forEach((ch) => {
           ch.classList.toggle('is-active', ch.dataset.chapter === chapterKey);
         });
@@ -528,16 +527,13 @@
         pills.forEach((pill) => {
           pill.classList.toggle('is-active', pill.dataset.target === chapterKey);
         });
-        if (captionText && labelText) {
-          captionText.textContent = labelText;
-        }
       }
 
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              activateChapter(entry.target.dataset.chapter, entry.target.dataset.label);
+              activateChapter(entry.target.dataset.chapter);
             }
           });
         },
