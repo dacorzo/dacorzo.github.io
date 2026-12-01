@@ -808,7 +808,7 @@
     })();
   </script>
 
-<!-- Section 05: Curations Carousel, Drag Navigation & Description Switcher -->
+<!-- Section 05: Looping Draggable & Clickable Curations Carousel -->
   <script>
     (() => {
       const DESCRIPTIONS = {
@@ -854,7 +854,7 @@
 
       document.querySelectorAll('.curation-track').forEach((track) => {
         const trackKey = track.dataset.track;
-        const slides = Array.from(track.querySelectorAll('.curation-slide'));
+        const originalSlides = Array.from(track.querySelectorAll('.curation-slide'));
         const rail = track.querySelector('.curation-rail');
         const copyBox = track.querySelector('.curation-copy');
         const titleEl = track.querySelector('.curation-item-title');
@@ -863,46 +863,81 @@
         const carousel = track.querySelector('.curation-carousel');
         const wrap = track.querySelector('.curation-carousel-wrap');
 
-        if (!slides.length || !rail || !carousel || !wrap) return;
+        const count = originalSlides.length;
+        if (!count || !rail || !carousel || !wrap) return;
 
-        const dots = slides.map((_, idx) => {
+        // Triple slides [cloneSetA | originalSet | cloneSetB] so the first item appears on the right near the end
+        const beforeClones = originalSlides.map((s) => {
+          const clone = s.cloneNode(true);
+          clone.classList.remove('is-active');
+          clone.dataset.isClone = 'true';
+          return clone;
+        });
+
+        const afterClones = originalSlides.map((s) => {
+          const clone = s.cloneNode(true);
+          clone.classList.remove('is-active');
+          clone.dataset.isClone = 'true';
+          return clone;
+        });
+
+        beforeClones.forEach((c) => carousel.insertBefore(c, originalSlides[0]));
+        afterClones.forEach((c) => carousel.appendChild(c));
+
+        const allSlides = Array.from(carousel.querySelectorAll('.curation-slide'));
+
+        const dots = originalSlides.map((_, idx) => {
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.className = 'rail-dot';
           dot.setAttribute('aria-label', `Select item ${idx + 1}`);
-          dot.addEventListener('click', () => selectSlide(idx));
+          dot.addEventListener('click', () => goToRealIndex(idx, true));
           rail.appendChild(dot);
           return dot;
         });
 
-        let activeIndex = 0;
+        // virtualIndex starts at `count` (first item of the middle set)
+        let virtualIndex = count;
         let currentOffset = 0;
         let dragStartX = 0;
         let dragStartOffset = 0;
         let isDragging = false;
         let hasDragged = false;
 
-        function getSlideStep() {
-          const slideWidth = slides[0].offsetWidth;
+        function getStep() {
+          const slideWidth = allSlides[0].offsetWidth;
           const gap = parseFloat(getComputedStyle(carousel).gap) || 21.6;
           return slideWidth + gap;
         }
 
-        function getMaxOffset() {
-          return Math.max(0, carousel.scrollWidth - wrap.clientWidth);
+        function normalizeVirtualIndex(vIdx) {
+          if (vIdx >= count * 2) {
+            const wrapped = vIdx - count;
+            setCarouselOffset(wrapped * getStep(), false);
+            return wrapped;
+          }
+          if (vIdx < count) {
+            const wrapped = vIdx + count;
+            setCarouselOffset(wrapped * getStep(), false);
+            return wrapped;
+          }
+          return vIdx;
         }
 
-        function setTranslate(offset, animate = true) {
-          const maxOff = getMaxOffset();
-          currentOffset = Math.min(maxOff, Math.max(0, offset));
+        function setCarouselOffset(offset, animate = true) {
+          currentOffset = offset;
           carousel.style.transition = animate ? 'transform 0.52s cubic-bezier(0.16, 1, 0.3, 1)' : 'none';
           carousel.style.transform = `translate3d(-${currentOffset}px, 0, 0)`;
         }
 
-        function updateCopy(index) {
-          const currentSlide = slides[index];
-          const itemTitle = currentSlide.dataset.title || '';
-          const itemSubtitle = currentSlide.dataset.subtitle || '';
+        function getRealIndex(vIdx) {
+          return ((vIdx % count) + count) % count;
+        }
+
+        function updateCopy(realIdx) {
+          const sourceSlide = originalSlides[realIdx];
+          const itemTitle = sourceSlide.dataset.title || '';
+          const itemSubtitle = sourceSlide.dataset.subtitle || '';
           const itemDesc = (DESCRIPTIONS[trackKey] && DESCRIPTIONS[trackKey][itemTitle]) || '';
 
           if (copyBox) {
@@ -916,38 +951,57 @@
           }
         }
 
-        function selectSlide(index, shouldScroll = true) {
-          const clamped = Math.min(slides.length - 1, Math.max(0, index));
-          const changed = clamped !== activeIndex;
-          activeIndex = clamped;
+        function applyVisualState(vIdx, updateText = true) {
+          const realIdx = getRealIndex(vIdx);
 
-          slides.forEach((slide, i) => {
-            slide.classList.toggle('is-active', i === activeIndex);
+          allSlides.forEach((slide, idx) => {
+            slide.classList.toggle('is-active', getRealIndex(idx) === realIdx);
           });
 
-          dots.forEach((dot, i) => {
-            const isCurrent = i === activeIndex;
+          dots.forEach((dot, idx) => {
+            const isCurrent = idx === realIdx;
             dot.classList.toggle('is-active', isCurrent);
-            dot.textContent = isCurrent ? String(i + 1) : '';
+            dot.textContent = isCurrent ? String(idx + 1) : '';
           });
 
-          if (changed || !titleEl.textContent) {
-            updateCopy(activeIndex);
-          }
-
-          if (shouldScroll) {
-            setTranslate(activeIndex * getSlideStep(), true);
+          if (updateText) {
+            updateCopy(realIdx);
           }
         }
 
-        slides.forEach((slide, idx) => {
+        function goToVirtualIndex(targetVIdx, animate = true) {
+          const prevReal = getRealIndex(virtualIndex);
+          virtualIndex = targetVIdx;
+          const nextReal = getRealIndex(virtualIndex);
+          applyVisualState(virtualIndex, prevReal !== nextReal || !titleEl.textContent);
+          setCarouselOffset(virtualIndex * getStep(), animate);
+        }
+
+        function goToRealIndex(realIdx, animate = true) {
+          // Pick nearest equivalent virtual slot to current position for smooth travel
+          const currentMod = getRealIndex(virtualIndex);
+          let delta = realIdx - currentMod;
+          if (delta > count / 2) delta -= count;
+          if (delta < -count / 2) delta += count;
+          goToVirtualIndex(virtualIndex + delta, animate);
+        }
+
+        carousel.addEventListener('transitionend', (e) => {
+          if (e.target !== carousel || e.propertyName !== 'transform') return;
+          const normalized = normalizeVirtualIndex(virtualIndex);
+          if (normalized !== virtualIndex) {
+            virtualIndex = normalized;
+            applyVisualState(virtualIndex, false);
+          }
+        });
+
+        allSlides.forEach((slide, vIdx) => {
           slide.addEventListener('click', () => {
             if (hasDragged) return;
-            selectSlide(idx, true);
+            goToVirtualIndex(vIdx, true);
           });
         });
 
-        // Pointer drag navigation across the whole carousel
         wrap.addEventListener('pointerdown', (e) => {
           isDragging = true;
           hasDragged = false;
@@ -961,7 +1015,7 @@
           if (!isDragging) return;
           const dx = e.clientX - dragStartX;
           if (Math.abs(dx) > 6) hasDragged = true;
-          setTranslate(dragStartOffset - dx, false);
+          setCarouselOffset(dragStartOffset - dx, false);
         });
 
         function endDrag(e) {
@@ -971,16 +1025,23 @@
           if (wrap.hasPointerCapture && wrap.hasPointerCapture(e.pointerId)) {
             wrap.releasePointerCapture(e.pointerId);
           }
-          const step = getSlideStep();
-          const nearestIndex = Math.round(currentOffset / step);
-          selectSlide(nearestIndex, true);
+          const step = getStep();
+          const snappedVIdx = Math.round(currentOffset / step);
+          goToVirtualIndex(snappedVIdx, true);
         }
 
         wrap.addEventListener('pointerup', endDrag);
         wrap.addEventListener('pointercancel', endDrag);
 
-        window.addEventListener('resize', () => setTranslate(activeIndex * getSlideStep(), false), { passive: true });
-        selectSlide(0, true);
+        window.addEventListener('resize', () => {
+          setCarouselOffset(virtualIndex * getStep(), false);
+        }, { passive: true });
+
+        // Initialize centered on item 1 of middle loop
+        requestAnimationFrame(() => {
+          setCarouselOffset(count * getStep(), false);
+          applyVisualState(count, true);
+        });
       });
     })();
   </script>
