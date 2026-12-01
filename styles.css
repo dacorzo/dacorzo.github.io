@@ -902,6 +902,162 @@ h1 {
   }
 }
 
+/* ================= SECTION 04: DOSSIER, CV & LINKS ================= */
+.dossier-section {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background-color: #133863;
+  padding: 5.5rem 2rem 6rem 2rem;
+}
+
+.dossier-sheet {
+  width: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  background-color: #f8f4e8;
+  color: #133863;
+  border-radius: 24px;
+  padding: 3.25rem 3.5rem 3.5rem 3.5rem;
+}
+
+.dossier-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+}
+
+.dossier-title {
+  font-family: 'BBH Bartle', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.2vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: #133863;
+}
+
+.dossier-top-action {
+  font-family: 'Prosto One', sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  background-color: #e5a93c;
+  color: #102340;
+  padding: 0.75rem 1.35rem;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.dossier-top-action:hover {
+  background-color: #d69828;
+  transform: translateY(-2px);
+}
+
+.dossier-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.dossier-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 210px;
+  padding: 1.25rem;
+  border-radius: 18px;
+  border: 1.5px solid rgba(19, 56, 99, 0.35);
+  background-color: #f8f4e8;
+  color: #133863;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.dossier-card:hover {
+  transform: translateY(-3px);
+  border-color: #133863;
+  background-color: #fffdf7;
+}
+
+.dossier-card-featured {
+  background-color: #e5a93c;
+  border-color: #e5a93c;
+  color: #102340;
+}
+
+.dossier-card-featured:hover {
+  background-color: #dca032;
+  border-color: #102340;
+}
+
+.dossier-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dossier-card-label {
+  font-family: 'Prosto One', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.dossier-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dossier-card-bottom {
+  padding-top: 2.5rem;
+}
+
+.dossier-card-name {
+  font-family: 'Prosto One', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  word-break: break-word;
+  opacity: 0.88;
+}
+
+@media (max-width: 1180px) {
+  .dossier-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .dossier-section {
+    padding: 3.5rem 0.9rem 4rem 0.9rem;
+  }
+  .dossier-sheet {
+    padding: 1.75rem 1.25rem 2rem 1.25rem;
+    border-radius: 18px;
+  }
+  .dossier-header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.75rem;
+  }
+  .dossier-title {
+    font-size: clamp(1.65rem, 7vw, 2.5rem) !important;
+  }
+  .dossier-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .dossier-card {
+    min-height: 120px;
+  }
+  .dossier-card-bottom {
+    padding-top: 1.25rem;
+  }
+}
+
 /* ================= RESPONSIVE BREAKPOINTS ================= */
 @media (max-width: 1200px) {
   .blueprint-section {
